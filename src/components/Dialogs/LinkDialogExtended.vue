@@ -9,6 +9,7 @@
 </template>
 
 <script>
+import { h } from "vue";
 import Dialog from "@/mixins/dialog.js";
 import { props as FieldsProps } from "./Elements/Fields.vue";
 
@@ -85,6 +86,15 @@ export default {
 						: null
 				});
 		}
+	},
+	render() {
+		return h("k-form-dialog", {
+			...this.$props,
+			value: this.values,
+			onCancel: () => this.$emit("cancel"),
+			onInput: (values) => (this.values = values),
+			onSubmit: this.submit
+		});
 	}
 };
 </script>
